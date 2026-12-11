@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Admin — Sripathi Rajan V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <div class="admin-brand">
+        <a href="index.html" class="brand-logo">Sripathi Rajan V</a>
+        <span class="admin-badge">Admin Editor</span>
+      </div>
+
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">View Resume</a>
+        <button type="button" id="saveAllBtn" class="btn btn-primary btn-sm">Save Changes</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container admin-layout">
+      <aside class="admin-sidebar" aria-label="Editor Sections">
+        <div class="card sidebar-card">
+          <h2 class="sidebar-title">Sections</h2>
+          <nav class="sidebar-nav">
+            <a href="#sec-personal" class="sidebar-link">Personal &amp; Hero</a>
+            <a href="#sec-pdf" class="sidebar-link">Resume PDF</a>
+            <a href="#sec-about" class="sidebar-link">About Me</a>
+            <a href="#sec-education" class="sidebar-link">Education</a>
+            <a href="#sec-skills" class="sidebar-link">Technical Skills</a>
+            <a href="#sec-experience" class="sidebar-link">Experience</a>
+            <a href="#sec-projects" class="sidebar-link">Projects</a>
+            <a href="#sec-research" class="sidebar-link">Research</a>
+            <a href="#sec-contact" class="sidebar-link">Contact Links</a>
+          </nav>
+
+          <hr class="sidebar-divider" />
+
+          <h2 class="sidebar-title">Backup &amp; Deploy</h2>
+          <div class="sidebar-actions">
+            <button type="button" id="exportJsBtn" class="btn btn-secondary btn-sm btn-block">
+              Export resume-data.js
+            </button>
+            <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-sm btn-block">
+              Export JSON
+            </button>
+            <label class="btn btn-secondary btn-sm btn-block file-btn">
+              Import JSON
+              <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+            </label>
+            <button type="button" id="resetBtn" class="btn btn-danger-outline btn-sm btn-block">
+              Reset to Defaults
+            </button>
+          </div>
+          <p class="sidebar-hint">
+            Changes save to your browser immediately. To publish permanently on GitHub Pages or
+            Vercel, click <strong>Export resume-data.js</strong> and replace the file in your folder.
+          </p>
+        </div>
+      </aside>
+
+      <form id="adminForm" class="admin-content" novalidate>
+        <!-- Personal & Hero -->
+        <section id="sec-personal" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Personal &amp; Hero</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="personalName">Full Name</label>
+              <input type="text" id="personalName" required />
+            </div>
+            <div class="form-field">
+              <label for="personalEyebrow">Eyebrow / Tagline</label>
+              <input type="text" id="personalEyebrow" />
+            </div>
+            <div class="form-field form-field-full">
+              <label for="personalHeadline">Headline</label>
+              <input type="text" id="personalHeadline" />
+            </div>
+            <div class="form-field form-field-full">
+              <label for="personalIntro">Hero Introduction</label>
+              <textarea id="personalIntro" rows="3"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="personalInitials">Placeholder Initials</label>
+              <input type="text" id="personalInitials" maxlength="4" />
+            </div>
+            <div class="form-field">
+              <label for="personalPhotoInput">Profile Photo (Optional)</label>
+              <div class="inline-file-row">
+                <input type="file" id="personalPhotoInput" accept="image/*" />
+                <button type="button" id="clearPhotoBtn" class="btn btn-secondary btn-sm">
+                  Remove
+                </button>
+              </div>
+              <span id="photoStatus" class="field-hint">Using initials placeholder</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Resume PDF -->
+        <section id="sec-pdf" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Resume PDF</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-field form-field-full">
+              <label for="resumePdfInput">Upload Resume PDF (max ~4 MB)</label>
+              <div class="inline-file-row">
+                <input type="file" id="resumePdfInput" accept="application/pdf,.pdf" />
+                <button type="button" id="clearPdfBtn" class="btn btn-secondary btn-sm">
+                  Clear PDF
+                </button>
+              </div>
+              <span id="pdfStatus" class="field-hint">No custom PDF uploaded in browser.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="sec-about" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">About Me</h2>
+            <button type="button" id="addAboutBtn" class="btn btn-secondary btn-sm">+ Add Paragraph</button>
+          </div>
+          <div id="aboutList" class="repeater-list"></div>
+        </section>
+
+        <!-- Education -->
+        <section id="sec-education" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Education</h2>
+            <button type="button" id="addEducationBtn" class="btn btn-secondary btn-sm">+ Add Education</button>
+          </div>
+          <div id="educationList" class="repeater-list"></div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="sec-skills" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Technical Skills</h2>
+            <button type="button" id="addSkillGroupBtn" class="btn btn-secondary btn-sm">+ Add Category</button>
+          </div>
+          <div id="skillsList" class="repeater-list"></div>
+        </section>
+
+        <!-- Experience -->
+        <section id="sec-experience" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Experience</h2>
+            <button type="button" id="addExperienceBtn" class="btn btn-secondary btn-sm">+ Add Experience</button>
+          </div>
+          <div id="experienceList" class="repeater-list"></div>
+        </section>
+
+        <!-- Projects -->
+        <section id="sec-projects" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Projects</h2>
+            <button type="button" id="addProjectBtn" class="btn btn-secondary btn-sm">+ Add Project</button>
+          </div>
+          <div id="projectsList" class="repeater-list"></div>
+        </section>
+
+        <!-- Research -->
+        <section id="sec-research" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Research &amp; Publication</h2>
+            <button type="button" id="addResearchBtn" class="btn btn-secondary btn-sm">+ Add Publication</button>
+          </div>
+          <div id="researchEditorList" class="repeater-list"></div>
+        </section>
+
+        <!-- Contact -->
+        <section id="sec-contact" class="card admin-section">
+          <div class="admin-section-head">
+            <h2 class="admin-section-title">Contact Links</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="contactEmail">Email</label>
+              <input type="email" id="contactEmail" />
+            </div>
+            <div class="form-field">
+              <label for="contactLinkedIn">LinkedIn URL</label>
+              <input type="url" id="contactLinkedIn" />
+            </div>
+            <div class="form-field">
+              <label for="contactGitHub">GitHub URL</label>
+              <input type="url" id="contactGitHub" />
+            </div>
+            <div class="form-field">
+              <label for="contactPortfolio">Portfolio URL</label>
+              <input type="url" id="contactPortfolio" />
+            </div>
+          </div>
+        </section>
+      </form>
+    </div>
+  </main>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="resume-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
